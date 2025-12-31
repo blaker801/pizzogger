@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pizza Frogger - Retro Arcade Game</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <div id="game-container">
+    <div id="game-header">
+      <h1>PIZZA FROGGER</h1>
+      <div id="game-info">
+        <div id="score">Score: 0</div>
+        <div id="lives">Lives: 3</div>
+        <div id="level">Level: 1</div>
+      </div>
+    </div>
+    
+    <canvas id="game-canvas" width="800" height="600"></canvas>
+    
+    <div id="game-footer">
+      <p>Arrow Keys or WASD to Move | ESC to Pause</p>
+      <div id="status-message"></div>
+    </div>
+  </div>
+
+  <!-- Utility Scripts -->
+  <script src="src/utils/constants.js"></script>
+  <script src="src/utils/math-utils.js"></script>
+  <script src="src/utils/sprite-manager.js"></script>
+  <script src="src/utils/event-bus.js"></script>
+
+  <!-- System Scripts -->
+  <script src="src/input-manager.js"></script>
+  <script src="src/audio-manager.js"></script>
+  <script src="src/renderer.js"></script>
+  <script src="src/animator.js"></script>
+  <script src="src/collision-system.js"></script>
+
+  <!-- Entity Scripts -->
+  <script src="src/entities/game-object.js"></script>
+  <script src="src/entities/pizza.js"></script>
+  <script src="src/entities/mouth-obstacle.js"></script>
+  <script src="src/entities/hand-obstacle.js"></script>
+  <script src="src/entities/table-platform.js"></script>
+
+  <!-- Level Scripts -->
+  <script src="src/levels/level-data.js"></script>
+  <script src="src/levels/level-generator.js"></script>
+
+  <!-- Game Engine -->
+  <script src="src/game-engine.js"></script>
+
+  <!-- Main Game Entry Point -->
+  <script src="src/pizza-frogger.js"></script>
+</body>
+</html>
