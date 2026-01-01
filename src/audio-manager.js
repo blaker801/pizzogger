@@ -145,4 +145,4 @@ class AudioManager {
   }
 }
 
-const audioManager = new AudioManager();
+let audioManager = null;

@@ -9,6 +9,13 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 function initializeGame() {
+  // Initialize global managers
+  renderer = new Renderer(document.getElementById("game-canvas"));
+  inputManager = new InputManager();
+  audioManager = new AudioManager();
+  collisionSystem = new CollisionSystem();
+  collisionSystem.initializeSpatialGrid();
+
   // Create and start the game engine
   game = new GameEngine();
 

@@ -83,4 +83,4 @@ class Renderer {
   }
 }
 
-const renderer = new Renderer(document.getElementById("game-canvas"));
+let renderer = null;

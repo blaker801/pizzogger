@@ -187,24 +187,64 @@ class GameEngine {
   render() {
     renderer.clear();
 
-    // Draw safe zone guides
-    const safeRows = LevelGenerator.getSafeRows(this.currentLevelData);
-    safeRows.forEach(row => {
-      if (row.type === "goal") {
-        renderer.drawRect(0, row.y, CANVAS_WIDTH, row.height, "#4CAF50");
-      }
-    });
+    // Show menu screen
+    if (this.state === GAME_STATES.MENU) {
+      renderer.drawTextCentered(
+        "PIZZA FROGGER",
+        CANVAS_WIDTH / 2,
+        CANVAS_HEIGHT / 2 - 80,
+        COLORS.PRIMARY,
+        50,
+        "Arial"
+      );
+      renderer.drawTextCentered(
+        "Navigate the pizza to the goal",
+        CANVAS_WIDTH / 2,
+        CANVAS_HEIGHT / 2 - 20,
+        COLORS.TEXT_SECONDARY,
+        20,
+        "Arial"
+      );
+      renderer.drawTextCentered(
+        "Avoid mouths and hands!",
+        CANVAS_WIDTH / 2,
+        CANVAS_HEIGHT / 2 + 15,
+        COLORS.TEXT_SECONDARY,
+        20,
+        "Arial"
+      );
+      renderer.drawTextCentered(
+        "Press SPACE or Click to Start",
+        CANVAS_WIDTH / 2,
+        CANVAS_HEIGHT / 2 + 80,
+        COLORS.PRIMARY,
+        24,
+        "Arial"
+      );
+      return;
+    }
 
-    // Draw obstacles
-    this.obstacles.forEach(obstacle => {
-      if (obstacle.active) {
-        obstacle.render(renderer.getContext());
-      }
-    });
+    // Only render game elements if currentLevelData exists
+    if (this.currentLevelData) {
+      // Draw safe zone guides
+      const safeRows = LevelGenerator.getSafeRows(this.currentLevelData);
+      safeRows.forEach(row => {
+        if (row.type === "goal") {
+          renderer.drawRect(0, row.y, CANVAS_WIDTH, row.height, "#4CAF50");
+        }
+      });
 
-    // Draw pizza
-    if (this.pizza) {
-      this.pizza.render(renderer.getContext());
+      // Draw obstacles
+      this.obstacles.forEach(obstacle => {
+        if (obstacle.active) {
+          obstacle.render(renderer.getContext());
+        }
+      });
+
+      // Draw pizza
+      if (this.pizza) {
+        this.pizza.render(renderer.getContext());
+      }
     }
 
     // Draw UI overlay

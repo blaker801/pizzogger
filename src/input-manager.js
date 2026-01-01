@@ -54,4 +54,4 @@ class InputManager {
   }
 }
 
-const inputManager = new InputManager();
+let inputManager = null;

@@ -87,5 +87,4 @@ class CollisionSystem {
   }
 }
 
-const collisionSystem = new CollisionSystem();
-collisionSystem.initializeSpatialGrid();
+let collisionSystem = null;
